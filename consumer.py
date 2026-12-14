@@ -7,7 +7,7 @@ class RabbitConsumer:
         self.__port = 5672
         self.__username = "guest"
         self.__password = "guest"
-        self.__queue = "data_queue"
+        self.__queue = "data_queue3"
         self.__callback = callback
         self.__channel = self.__create_channel()
         
@@ -27,8 +27,14 @@ class RabbitConsumer:
 
         channel.queue_declare(
             queue=self.__queue,
-            durable=True
-        )
+            durable=True,
+            arguments={
+                "x-overflow": "reject-publish"
+            } # declarando o atributo pertencente a fila "data_queue3" 
+        ) 
+        
+        # "x-overflow": "reject-publish" é o atributo que 
+        # rejeita publicacoes enquanto a fila estiver cheia
 
         channel.basic_consume(
             queue=self.__queue,

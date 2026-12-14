@@ -29,7 +29,7 @@ class RabbitPublisher:
     def send_message(self, body: Dict):
         self.__channel.basic_publish(
             exchange=self.__exchange,
-            routing_key="",
+            routing_key="RK",
             body=json.dumps(body), # mensagem
             properties=pika.BasicProperties(
                 delivery_mode=2 # modo de entrega com persistencia de dados(melhor durabilidade)
